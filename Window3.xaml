@@ -1,0 +1,32 @@
+﻿<Window x:Class="rota.Window3"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:rota"
+        mc:Ignorable="d"
+        Title="Window3" Height="450" Width="800">
+    <Grid>
+        <Label Content="Добро пожаловать!" HorizontalAlignment="Center" Margin="0,111,0,0" VerticalAlignment="Top" FontSize="36"/>
+        <Label Content="Создать свою первую задачу!" HorizontalAlignment="Center" Margin="0,169,0,0" VerticalAlignment="Top" FontSize="36"/>
+        <Image Margin="0,0,599,257" Source="/Image3.png" Stretch="Fill"/>
+        <Button Content="Создать первую задачу" HorizontalAlignment="Left" Height="48" Margin="232,274,0,0" VerticalAlignment="Top" Width="369" BorderBrush="#FFEC7878" Background="#FFEC7878" Foreground="White" FontSize="18" Click="Button_Click">
+            <Button.Style>
+                <Style TargetType="Button">
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="Button">
+                                <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="5">
+                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </Style>
+            </Button.Style>
+        </Button>
+    </Grid>
+</Window>

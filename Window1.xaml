@@ -1,0 +1,55 @@
+﻿<Window x:Class="rota.Window1"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:rota"
+        mc:Ignorable="d"
+        Title="Window1" Height="450" Width="800">
+    <Grid>
+        <Label Content="Добро пожаловать!" HorizontalAlignment="Left" Margin="450,26,0,0" VerticalAlignment="Top" FontSize="35"/>
+        <Label Content="Почта" HorizontalAlignment="Left" Margin="450,120,0,0" VerticalAlignment="Top" FontSize="16"/>
+        <TextBox HorizontalAlignment="Left" Margin="450,156,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="328" TextChanged="TextBox_TextChanged" Height="36" BorderBrush="White" Background="White"/>
+        <TextBox HorizontalAlignment="Left" Margin="450,264,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="328" TextChanged="TextBox_TextChanged" Height="36" BorderBrush="White"/>
+        <Label Content="Пароль" HorizontalAlignment="Left" Margin="450,224,0,0" VerticalAlignment="Top" FontSize="16"/>
+        <Border BorderBrush="Black" BorderThickness="1" HorizontalAlignment="Left" Height="1" Margin="450,185,0,0" VerticalAlignment="Top" Width="328" Opacity="0.35"/>
+        <Border BorderBrush="Black" BorderThickness="1" HorizontalAlignment="Left" Height="1" Margin="450,291,0,0" VerticalAlignment="Top" Width="328" Opacity="0.35"/>
+        <Button Content="Войти" HorizontalAlignment="Left" Height="29" Margin="495,316,0,0" VerticalAlignment="Top" Width="238" Background="#FFEC7878" Foreground="White" BorderBrush="#FFEC7878" FontSize="16" Click="Button_Click">
+            <Button.Style>
+                <Style TargetType="Button">
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="Button">
+                                <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="10,10, 0, 0" Margin="-9,0,-21,0">
+                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </Style>
+            </Button.Style>
+        </Button>
+        <Button Content="Регистрация" HorizontalAlignment="Left" Margin="487,350,0,0" VerticalAlignment="Top" Foreground="White" Background="#FFEC7878" Width="267" Height="28" BorderBrush="#FFEC7878" FontSize="16" Click="RegistrationButton_Click">
+            <Button.Style>
+                <Style TargetType="Button">
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="Button">
+                                <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="0,0, 10, 10">
+                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </Style>
+            </Button.Style>
+        </Button>
+        <Image Margin="0,0,606,270" Source="/Image1.png" Stretch="Fill"/>
+    </Grid>
+</Window>
