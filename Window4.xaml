@@ -5,180 +5,234 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:rota"
         mc:Ignorable="d"
-        Title="Window4" Height="450" Width="800">
-    <Grid IsEnabled="False" Background="#FFABAAAA">
-        <Label Content="Название" HorizontalAlignment="Left" Margin="171,27,0,0" VerticalAlignment="Top" Foreground="Black"/>
-        <Label Content="Категория" HorizontalAlignment="Left" Margin="172,91,0,0" VerticalAlignment="Top" Foreground="Black"/>
-        <Label Content="Описание" HorizontalAlignment="Left" Margin="171,156,0,0" VerticalAlignment="Top" Foreground="Black"/>
-        <TextBox 
-    HorizontalAlignment="Left" 
-    Margin="171,182,0,0" 
-    TextWrapping="Wrap" 
-    VerticalAlignment="Top" 
-    Width="246" 
-    TextChanged="TextBox_TextChanged" 
-    Height="103">
+        Title="Создание задачи" Height="450" Width="800"
+        WindowStartupLocation="CenterScreen">
 
-            <TextBox.Template>
-                <ControlTemplate TargetType="TextBox">
-                    <Border 
-                x:Name="border" 
-                CornerRadius="10"
-                Background="{TemplateBinding Background}"
-                BorderBrush="{TemplateBinding BorderBrush}"
-                BorderThickness="{TemplateBinding BorderThickness}"
-                SnapsToDevicePixels="True">
+    <Grid Background="White" Margin="0,0,0,-61">
+        <!-- Заголовок -->
+        <Label Content="Создание задачи" 
+               HorizontalAlignment="Center" 
+               Margin="0,20,0,0" 
+               VerticalAlignment="Top" 
+               Foreground="Black" 
+               FontSize="24" 
+               FontWeight="Bold"/>
 
-                        <ScrollViewer 
-                    x:Name="PART_ContentHost" 
-                    Focusable="false" 
-                    HorizontalScrollBarVisibility="Hidden" 
-                    VerticalScrollBarVisibility="Hidden"/>
-                    </Border>
+        <!-- Левая часть - поля ввода -->
+        <StackPanel HorizontalAlignment="Left" 
+                    Margin="40,80,0,0" 
+                    VerticalAlignment="Top" 
+                    Width="350">
 
-                    <ControlTemplate.Triggers>
-                        <Trigger Property="IsEnabled" Value="false">
-                            <Setter TargetName="border" Property="Opacity" Value="0.56"/>
-                        </Trigger>
-                        <Trigger Property="IsMouseOver" Value="true">
-                            <Setter TargetName="border" Property="BorderBrush" Value="#FF7EB4EA"/>
-                        </Trigger>
-                        <Trigger Property="IsFocused" Value="true">
-                            <Setter TargetName="border" Property="BorderBrush" Value="#FF569DE5"/>
-                        </Trigger>
-                    </ControlTemplate.Triggers>
-                </ControlTemplate>
-            </TextBox.Template>
-        </TextBox>
-        <Rectangle HorizontalAlignment="Left" Height="185" Margin="458,32,0,0" Stroke="Black" VerticalAlignment="Top" Width="292" RenderTransformOrigin="0.5,0.5">
-            <Rectangle.RenderTransform>
-                <TransformGroup>
-                    <ScaleTransform/>
-                    <SkewTransform/>
-                    <RotateTransform Angle="0.049"/>
-                    <TranslateTransform/>
-                </TransformGroup>
-            </Rectangle.RenderTransform>
-        </Rectangle>
-        <Rectangle HorizontalAlignment="Left" Height="52" Margin="455,228,0,0" Stroke="Black" VerticalAlignment="Top" Width="296" RenderTransformOrigin="0.074,0.883"/>
-        <Label Content="TimePicker" HorizontalAlignment="Left" Margin="570,241,0,0" VerticalAlignment="Top" Width="79" Foreground="Black"/>
-        <Label Content="DataPicker" HorizontalAlignment="Left" Margin="570,99,0,0" VerticalAlignment="Top" Foreground="Black"/>
-        <Button Content="Отмена" HorizontalAlignment="Left" Height="28" Margin="455,318,0,0" VerticalAlignment="Top" Width="296" BorderBrush="#FFD02828" Background="#FFC82020" Foreground="White" FontSize="18" Click="Button_Click">
-            <Button.Style>
-                <Style TargetType="{x:Type Button}">
-                    <Setter Property="Template">
-                        <Setter.Value>
-                            <ControlTemplate TargetType="{x:Type Button}">
-                                <Border Background="{TemplateBinding Background}"
-                                    BorderBrush="{TemplateBinding BorderBrush}"
-                                    BorderThickness="{TemplateBinding BorderThickness}"
-                                    CornerRadius="5">
-                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                                </Border>
-                            </ControlTemplate>
-                        </Setter.Value>
-                    </Setter>
-                </Style>
-            </Button.Style>
-        </Button>
-        <Button Content="Создать " HorizontalAlignment="Left" Height="28" Margin="171,318,0,0" VerticalAlignment="Top" Width="246" BorderBrush="#FF13D027" Background="#FF09CC03" Foreground="White" FontSize="18" Click="Button_Click">
-            <Button.Style>
-                <Style TargetType="{x:Type Button}">
-                    <Setter Property="Template">
-                        <Setter.Value>
-                            <ControlTemplate TargetType="{x:Type Button}">
-                                <Border Background="{TemplateBinding Background}"
-                                    BorderBrush="{TemplateBinding BorderBrush}"
-                                    BorderThickness="{TemplateBinding BorderThickness}"
-                                    CornerRadius="5">
-                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                                </Border>
-                            </ControlTemplate>
-                        </Setter.Value>
-                    </Setter>
-                </Style>
-            </Button.Style>
-        </Button>
-        <TextBox 
-            HorizontalAlignment="Left" 
-            Margin="172,116,0,0" 
-            TextWrapping="Wrap" 
-            VerticalAlignment="Top" 
-            Width="245" 
-            TextChanged="TextBox_TextChanged" 
-            Height="35">
+            <!-- Название -->
+            <Label Content="Название" 
+                   Foreground="Black" 
+                   FontSize="18"/>
+            <TextBox x:Name="TitleTextBox" 
+                     TextWrapping="Wrap" 
+                     Height="35" 
+                     FontSize="18"
+                     Margin="0,0,0,15">
+                <TextBox.Template>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border x:Name="border" 
+                                CornerRadius="10"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                SnapsToDevicePixels="True">
+                            <ScrollViewer x:Name="PART_ContentHost" 
+                                          Focusable="false" 
+                                          HorizontalScrollBarVisibility="Hidden" 
+                                          VerticalScrollBarVisibility="Hidden"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="true">
+                                <Setter TargetName="border" Property="BorderBrush" Value="#FF7EB4EA"/>
+                            </Trigger>
+                            <Trigger Property="IsFocused" Value="true">
+                                <Setter TargetName="border" Property="BorderBrush" Value="#FF569DE5"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </TextBox.Template>
+            </TextBox>
 
-            <TextBox.Template>
-                <ControlTemplate TargetType="{x:Type TextBox}">
-                    <Border 
-                        x:Name="border" 
-                        CornerRadius="10"
-                        Background="{TemplateBinding Background}"
-                        BorderBrush="{TemplateBinding BorderBrush}"
-                        BorderThickness="{TemplateBinding BorderThickness}"
-                        SnapsToDevicePixels="True">
+            <!-- Категория -->
+            <Label Content="Категория" 
+                   Foreground="Black" 
+                   FontSize="18"/>
+            <ComboBox x:Name="CategoryComboBox" 
+                      Height="35" 
+                      FontSize="18"
+                      Margin="0,0,0,15">
+                <ComboBoxItem Content="Дом"/>
+                <ComboBoxItem Content="Работа"/>
+                <ComboBoxItem Content="Учеба"/>
+                <ComboBoxItem Content="Отдых"/>
+            </ComboBox>
 
-                        <ScrollViewer 
-                            x:Name="PART_ContentHost" 
-                            Focusable="false" 
-                            HorizontalScrollBarVisibility="Hidden" 
-                            VerticalScrollBarVisibility="Hidden"/>
-                    </Border>
+            <!-- Описание -->
+            <Label Content="Описание" 
+                   Foreground="Black" 
+                   FontSize="18"/>
+            <TextBox x:Name="DescriptionTextBox" 
+                     TextWrapping="Wrap" 
+                     Height="103" 
+                     FontSize="18"
+                     AcceptsReturn="True"
+                     VerticalScrollBarVisibility="Auto">
+                <TextBox.Template>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border x:Name="border" 
+                                CornerRadius="10"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                SnapsToDevicePixels="True">
+                            <ScrollViewer x:Name="PART_ContentHost" 
+                                          Focusable="false" 
+                                          HorizontalScrollBarVisibility="Hidden" 
+                                          VerticalScrollBarVisibility="Auto"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="true">
+                                <Setter TargetName="border" Property="BorderBrush" Value="#FF7EB4EA"/>
+                            </Trigger>
+                            <Trigger Property="IsFocused" Value="true">
+                                <Setter TargetName="border" Property="BorderBrush" Value="#FF569DE5"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </TextBox.Template>
+            </TextBox>
+        </StackPanel>
 
-                    <ControlTemplate.Triggers>
-                        <Trigger Property="IsEnabled" Value="false">
-                            <Setter TargetName="border" Property="Opacity" Value="0.56"/>
-                        </Trigger>
-                        <Trigger Property="IsMouseOver" Value="true">
-                            <Setter TargetName="border" Property="BorderBrush" Value="#FF7EB4EA"/>
-                        </Trigger>
-                        <Trigger Property="IsFocused" Value="true">
-                            <Setter TargetName="border" Property="BorderBrush" Value="#FF569DE5"/>
-                        </Trigger>
-                    </ControlTemplate.Triggers>
-                </ControlTemplate>
-            </TextBox.Template>
-        </TextBox>
-        <TextBox 
-            HorizontalAlignment="Left" 
-            Margin="172,53,0,0" 
-            TextWrapping="Wrap" 
-            VerticalAlignment="Top" 
-            Width="245" 
-            TextChanged="TextBox_TextChanged" 
-            Height="32" Background="White" BorderBrush="White">
+        <!-- Правая часть - Дата и Время -->
+        <StackPanel HorizontalAlignment="Right" 
+                    Margin="0,80,40,0" 
+                    VerticalAlignment="Top" 
+                    Width="350">
 
-            <TextBox.Template>
-                <ControlTemplate TargetType="{x:Type TextBox}">
-                    <Border 
-                        x:Name="border" 
-                        CornerRadius="10"
-                        Background="{TemplateBinding Background}"
-                        BorderBrush="{TemplateBinding BorderBrush}"
-                        BorderThickness="{TemplateBinding BorderThickness}"
-                        SnapsToDevicePixels="True">
+            <!-- Дата -->
+            <Label Content="Дата" 
+                   Foreground="Black" 
+                   FontSize="18"/>
+            <DatePicker x:Name="DatePicker" 
+                        Height="35" 
+                        FontSize="18"
+                        Margin="0,0,0,15"
+                        SelectedDateFormat="Short">
+                <DatePicker.Resources>
+                    <Style TargetType="DatePickerTextBox">
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate>
+                                    <Border CornerRadius="10" 
+                                            BorderThickness="1" 
+                                            BorderBrush="#FFABABAB">
+                                        <TextBox x:Name="PART_TextBox" 
+                                                 Text="{Binding Path=SelectedDate, StringFormat='dd.MM.yyyy', RelativeSource={RelativeSource AncestorType={x:Type DatePicker}}}"
+                                                 BorderThickness="0"
+                                                 Padding="10,5"/>
+                                    </Border>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+                </DatePicker.Resources>
+            </DatePicker>
 
-                        <ScrollViewer 
-                            x:Name="PART_ContentHost" 
-                            Focusable="false" 
-                            HorizontalScrollBarVisibility="Hidden" 
-                            VerticalScrollBarVisibility="Hidden"/>
-                    </Border>
+            <!-- Время -->
+            <Label Content="Время" 
+                   Foreground="Black" 
+                   FontSize="18"/>
+            <ComboBox x:Name="TimeComboBox" 
+                      Height="35" 
+                      FontSize="18"
+                      Margin="0,0,0,15">
+                <ComboBoxItem Content="9:00am"/>
+                <ComboBoxItem Content="10:00am"/>
+                <ComboBoxItem Content="11:00am"/>
+                <ComboBoxItem Content="12:00pm"/>
+                <ComboBoxItem Content="1:00pm"/>
+                <ComboBoxItem Content="2:00pm"/>
+                <ComboBoxItem Content="3:00pm"/>
+                <ComboBoxItem Content="4:00pm"/>
+                <ComboBoxItem Content="5:00pm"/>
+                <ComboBoxItem Content="6:00pm"/>
+                <ComboBoxItem Content="7:00pm"/>
+                <ComboBoxItem Content="8:00pm"/>
+                <ComboBoxItem Content="9:00pm"/>
+            </ComboBox>
 
-                    <ControlTemplate.Triggers>
-                        <Trigger Property="IsEnabled" Value="false">
-                            <Setter TargetName="border" Property="Opacity" Value="0.56"/>
-                        </Trigger>
-                        <Trigger Property="IsMouseOver" Value="true">
-                            <Setter TargetName="border" Property="BorderBrush" Value="#FF7EB4EA"/>
-                        </Trigger>
-                        <Trigger Property="IsFocused" Value="true">
-                            <Setter TargetName="border" Property="BorderBrush" Value="#FF569DE5"/>
-                        </Trigger>
-                    </ControlTemplate.Triggers>
-                </ControlTemplate>
-            </TextBox.Template>
-        </TextBox>
+            <!-- Плейсхолдер для выравнивания -->
+            <Label Height="103" Content=""/>
+        </StackPanel>
 
+        <!-- Кнопки -->
+        <StackPanel Orientation="Horizontal" 
+                    HorizontalAlignment="Center" 
+                    VerticalAlignment="Bottom" 
+                    Margin="0,0,0,40">
+
+            <Button x:Name="CreateButton" 
+                    Content="Создать" 
+                    Height="40" 
+                    Width="296" 
+                    Margin="0,0,20,0"
+                    BorderBrush="#FF13D027" 
+                    Background="#FF09CC03" 
+                    Foreground="White" 
+                    FontSize="18" 
+                    FontWeight="Bold"
+                    Click="CreateButton_Click">
+                <Button.Style>
+                    <Style TargetType="Button">
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="Button">
+                                    <Border Background="{TemplateBinding Background}"
+                                            BorderBrush="{TemplateBinding BorderBrush}"
+                                            BorderThickness="{TemplateBinding BorderThickness}"
+                                            CornerRadius="10">
+                                        <ContentPresenter HorizontalAlignment="Center" 
+                                                          VerticalAlignment="Center"/>
+                                    </Border>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+                </Button.Style>
+            </Button>
+            <Button x:Name="CancelButton" 
+                    Content="Отмена" 
+                    Height="40" 
+                    Width="296"
+                    BorderBrush="#FFD02828" 
+                    Background="#FFC82020" 
+                    Foreground="White" 
+                    FontSize="18" 
+                    FontWeight="Bold"
+                    Click="CancelButton_Click">
+                <Button.Style>
+                    <Style TargetType="{x:Type Button}">
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="{x:Type Button}">
+                                    <Border Background="{TemplateBinding Background}"
+                                            BorderBrush="{TemplateBinding BorderBrush}"
+                                            BorderThickness="{TemplateBinding BorderThickness}"
+                                            CornerRadius="10">
+                                        <ContentPresenter HorizontalAlignment="Center" 
+                                                          VerticalAlignment="Center"/>
+                                    </Border>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+                </Button.Style>
+            </Button>
+        </StackPanel>
     </Grid>
 </Window>
