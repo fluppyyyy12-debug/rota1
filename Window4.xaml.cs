@@ -32,62 +32,69 @@ namespace rota
             string category = "";
             if (CategoryComboBox.SelectedItem is ComboBoxItem categoryItem)
             {
-                category = categoryItem.Content?.ToString() ?? "";
+                category = categoryItem.Content?.ToString() ?? "Дом";
             }
 
             // Получаем выбранное время
             string time = "";
             if (TimeComboBox.SelectedItem is ComboBoxItem timeItem)
             {
-                time = timeItem.Content?.ToString() ?? "";
+                time = timeItem.Content?.ToString() ?? "18:00";
             }
 
-            // Парсим время
-            DateTime taskDateTime = DatePicker.SelectedDate ?? DateTime.Today;
-            if (!string.IsNullOrEmpty(time) && time.Contains(":"))
-            {
-                var timeParts = time.Split(':');
-                if (timeParts.Length == 2)
-                {
-                    if (int.TryParse(timeParts[0], out int hours) &&
-                        int.TryParse(timeParts[1], out int minutes))
-                    {
-                        taskDateTime = taskDateTime.Date.AddHours(hours).AddMinutes(minutes);
-                    }
-                }
-            }
-            else
-            {
-                // Если время не указано, используем текущее время
-                taskDateTime = taskDateTime.Date.AddHours(DateTime.Now.Hour).AddMinutes(DateTime.Now.Minute);
-            }
-
-            // Создаем новую задачу
-            var newTask = new Window5.TaskItem
+            // Создаем новую задачу (правильно используем класс TaskItem)
+            var newTask = new TaskItem
             {
                 Title = TitleTextBox.Text,
                 Category = category,
                 Description = DescriptionTextBox.Text,
-                DateTime = taskDateTime,
+                Date = DatePicker.SelectedDate ?? DateTime.Today,
+                Time = time,
                 IsCompleted = false
             };
 
-            // Создаем и показываем Window5
-            Window5 window5 = new Window5(newTask);
-            window5.Show();
+            try
+            {
+                // Инициализируем словарь данных (если еще не инициализирован)
+                TaskDataManager.Initialize();
 
-            // Закрываем текущее окно
-            this.Close();
+                // Сохраняем задачу в словарь данных
+                TaskDataManager.AddTask(newTask);
+
+                // Показываем сообщение об успехе
+                MessageBox.Show($"Задача '{newTask.Title}' успешно создана!",
+                    "Успех", MessageBoxButton.OK, MessageBoxImage.Information);
+
+                // Открываем Window5
+                Window5 window5 = new Window5();
+                window5.Show();
+
+                // Закрываем текущее окно
+                this.Close();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Ошибка при сохранении задачи: {ex.Message}",
+                    "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
         }
 
         private void CancelButton_Click(object sender, RoutedEventArgs e)
         {
             // Просто открываем Window5 без создания задачи
-            Window5 window5 = new Window5();
-            window5.Show();
+            try
+            {
+                Window5 window5 = new Window5();
+                window5.Show();
 
-            // Закрываем текущее окно
-            this.Close();
+                // Закрываем текущее окно
+                this.Close();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Ошибка при открытии окна: {ex.Message}",
+                    "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
         }
 
         private void TextBox_TextChanged(object sender, TextChangedEventArgs e)
@@ -98,6 +105,30 @@ namespace rota
         private void Button_Click(object sender, RoutedEventArgs e)
         {
             // Не используется
+        }
+
+        // Обработчик для кнопки статистики (если добавите кнопку в XAML)
+        private void ShowStatsButton_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                TaskDataManager.Initialize();
+                var stats = TaskDataManager.GetStatistics();
+
+                string message = "📊 Статистика задач:\n\n";
+                foreach (var stat in stats)
+                {
+                    message += $"• {stat.Key}: {stat.Value}\n";
+                }
+
+                MessageBox.Show(message, "Статистика",
+                    MessageBoxButton.OK, MessageBoxImage.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Ошибка при получении статистики: {ex.Message}",
+                    "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
         }
     }
 }

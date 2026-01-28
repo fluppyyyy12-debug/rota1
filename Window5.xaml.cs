@@ -14,18 +14,6 @@ namespace rota
         private TaskItem selectedTask = null;
         private bool isHistoryMode = false;
 
-        public class TaskItem
-        {
-            public string Title { get; set; }
-            public string Description { get; set; }
-            public string Category { get; set; }
-            public DateTime DateTime { get; set; }
-            public bool IsCompleted { get; set; }
-            public DateTime? CompletedTime { get; set; }
-            public Border TaskElement { get; set; }
-            public CheckBox CheckBoxElement { get; set; }
-        }
-
         // Конструктор по умолчанию
         public Window5() : this(null)
         {
@@ -35,62 +23,61 @@ namespace rota
         public Window5(TaskItem newTask)
         {
             InitializeComponent();
-            InitializeSampleData();
 
-            // Если передана новая задача, добавляем ее
+            // 1. Инициализируем словарь данных
+            TaskDataManager.Initialize();
+
+            // 2. Загружаем задачи из словаря
+            LoadTasksFromDataManager();
+
+            // 3. Если передана новая задача, добавляем ее
             if (newTask != null)
             {
-                activeTasks.Add(newTask);
+                AddNewTaskToDataManager(newTask);
             }
 
+            // 4. Показываем активные задачи
             ShowActiveTasks();
         }
 
-        private void InitializeSampleData()
+        // Метод для загрузки задач из словаря данных
+        private void LoadTasksFromDataManager()
         {
-            // Если уже есть задачи (передана новая), не добавляем примеры
-            if (activeTasks.Count == 0)
-            {
-                // Активные задачи (примеры)
-                activeTasks.Add(new TaskItem
-                {
-                    Title = "Помыть посуду",
-                    Description = "Помыть всю грязную посуду на кухне",
-                    Category = "Дом",
-                    DateTime = DateTime.Today.AddHours(18),
-                    IsCompleted = false
-                });
+            // Очищаем текущие списки
+            activeTasks.Clear();
+            completedTasks.Clear();
 
-                activeTasks.Add(new TaskItem
-                {
-                    Title = "Подготовить отчет",
-                    Description = "Подготовить ежемесячный отчет для начальства",
-                    Category = "Работа",
-                    DateTime = DateTime.Today.AddHours(14),
-                    IsCompleted = false
-                });
+            // Получаем все задачи из словаря данных
+            var allTasks = TaskDataManager.GetAllTasks();
+
+            // Разделяем на активные и выполненные
+            foreach (var task in allTasks)
+            {
+                if (task.IsCompleted)
+                    completedTasks.Add(task);
+                else
+                    activeTasks.Add(task);
             }
 
-            // Выполненные задачи (примеры)
-            completedTasks.Add(new TaskItem
+            // Если задач нет, можно создать тестовые данные
+            if (allTasks.Count == 0)
             {
-                Title = "Сделать домашнее задание",
-                Description = "Выполнить задания по математике и физике",
-                Category = "Учеба",
-                DateTime = DateTime.Today.AddDays(-1).AddHours(16),
-                IsCompleted = true,
-                CompletedTime = DateTime.Today.AddDays(-1).AddHours(18)
-            });
+                TaskDataManager.CreateSampleData();
+                LoadTasksFromDataManager(); // Перезагружаем
+            }
+        }
 
-            completedTasks.Add(new TaskItem
-            {
-                Title = "Сходить в магазин",
-                Description = "Купить продукты на неделю",
-                Category = "Дом",
-                DateTime = DateTime.Today.AddDays(-2).AddHours(12),
-                IsCompleted = true,
-                CompletedTime = DateTime.Today.AddDays(-2).AddHours(13)
-            });
+        // Метод для добавления новой задачи в словарь данных
+        private void AddNewTaskToDataManager(TaskItem newTask)
+        {
+            // Добавляем задачу в словарь данных
+            TaskDataManager.AddTask(newTask);
+
+            // Обновляем локальные списки
+            if (newTask.IsCompleted)
+                completedTasks.Add(newTask);
+            else
+                activeTasks.Add(newTask);
         }
 
         private void ShowActiveTasks()
@@ -98,6 +85,9 @@ namespace rota
             isHistoryMode = false;
             TasksButton.Style = (Style)FindResource("ActiveTabButtonStyle");
             HistoryButton.Style = (Style)FindResource("TabButtonStyle");
+
+            // Получаем активные задачи из словаря данных
+            activeTasks = TaskDataManager.GetActiveTasks();
             RefreshTasksList(activeTasks);
         }
 
@@ -106,6 +96,9 @@ namespace rota
             isHistoryMode = true;
             HistoryButton.Style = (Style)FindResource("ActiveTabButtonStyle");
             TasksButton.Style = (Style)FindResource("TabButtonStyle");
+
+            // Получаем выполненные задачи из словаря данных
+            completedTasks = TaskDataManager.GetCompletedTasks();
             RefreshTasksList(completedTasks);
         }
 
@@ -169,9 +162,6 @@ namespace rota
                 checkBox.Content = task.Title;
             }
 
-            // Сохраняем ссылку на чекбокс
-            task.CheckBoxElement = checkBox;
-
             // Обработчик чекбокса
             checkBox.Click += (s, e) =>
             {
@@ -184,7 +174,41 @@ namespace rota
             // Время
             var timeText = new TextBlock();
             timeText.Style = (Style)FindResource("TimeTextStyle");
-            timeText.Text = task.DateTime.ToString("HH:mm");
+
+            // Форматируем время для отображения
+            string timeDisplay = task.Time;
+            if (!string.IsNullOrEmpty(task.Time))
+            {
+                // Если время в формате "18:00" или подобном
+                if (task.Time.Contains(":"))
+                {
+                    var parts = task.Time.Split(':');
+                    if (parts.Length >= 2)
+                    {
+                        if (int.TryParse(parts[0], out int hours))
+                        {
+                            // Форматируем в более читаемый вид
+                            if (hours > 12)
+                            {
+                                timeDisplay = $"{hours - 12}:{parts[1]} PM";
+                            }
+                            else if (hours == 12)
+                            {
+                                timeDisplay = $"12:{parts[1]} PM";
+                            }
+                            else if (hours == 0)
+                            {
+                                timeDisplay = $"12:{parts[1]} AM";
+                            }
+                            else
+                            {
+                                timeDisplay = $"{hours}:{parts[1]} AM";
+                            }
+                        }
+                    }
+                }
+            }
+            timeText.Text = timeDisplay;
 
             // Добавляем элементы
             stackPanel.Children.Add(checkBox);
@@ -197,9 +221,6 @@ namespace rota
                 SelectTask(task);
             };
 
-            // Сохраняем ссылку
-            task.TaskElement = taskBorder;
-
             // Добавляем в интерфейс
             TasksStackPanel.Children.Add(taskBorder);
         }
@@ -207,16 +228,40 @@ namespace rota
         private void SelectTask(TaskItem task)
         {
             // Снимаем выделение с предыдущей задачи
-            if (selectedTask != null && selectedTask.TaskElement != null)
+            if (selectedTask != null)
             {
-                selectedTask.TaskElement.Background = Brushes.White;
+                // Сбрасываем фон всех задач
+                foreach (Border border in TasksStackPanel.Children)
+                {
+                    border.Background = Brushes.White;
+                }
             }
 
             // Выделяем новую задачу
             selectedTask = task;
-            if (task.TaskElement != null)
+
+            // Находим и выделяем Border выбранной задачи
+            foreach (Border border in TasksStackPanel.Children)
             {
-                task.TaskElement.Background = new SolidColorBrush(Color.FromArgb(50, 173, 216, 230));
+                var stackPanel = border.Child as StackPanel;
+                if (stackPanel != null && stackPanel.Children.Count > 0)
+                {
+                    var checkBox = stackPanel.Children[0] as CheckBox;
+                    if (checkBox != null)
+                    {
+                        string taskTitle = "";
+                        if (checkBox.Content is TextBlock textBlock)
+                            taskTitle = textBlock.Text;
+                        else
+                            taskTitle = checkBox.Content.ToString();
+
+                        if (taskTitle == task.Title)
+                        {
+                            border.Background = new SolidColorBrush(Color.FromArgb(50, 173, 216, 230));
+                            break;
+                        }
+                    }
+                }
             }
 
             ShowTaskDetails(task);
@@ -227,19 +272,48 @@ namespace rota
             DetailTitle.Content = task.Title;
             DetailDescription.Text = task.Description;
 
-            if (isHistoryMode && task.CompletedTime.HasValue)
+            // Форматируем время для отображения
+            string timeDisplay = task.Time;
+            if (!string.IsNullOrEmpty(task.Time))
+            {
+                if (task.Time.Contains(":"))
+                {
+                    var parts = task.Time.Split(':');
+                    if (parts.Length >= 2 && int.TryParse(parts[0], out int hours))
+                    {
+                        if (hours > 12)
+                        {
+                            timeDisplay = $"{hours - 12}:{parts[1]} PM";
+                        }
+                        else if (hours == 12)
+                        {
+                            timeDisplay = $"12:{parts[1]} PM";
+                        }
+                        else if (hours == 0)
+                        {
+                            timeDisplay = $"12:{parts[1]} AM";
+                        }
+                        else
+                        {
+                            timeDisplay = $"{hours}:{parts[1]} AM";
+                        }
+                    }
+                }
+            }
+
+            if (isHistoryMode && task.CompletedDate.HasValue)
             {
                 // Для истории показываем время выполнения
-                DetailTime.Content = $"Выполнено в: {task.CompletedTime.Value.ToString("HH:mm")}";
-                DetailDate.Content = task.CompletedTime.Value.ToString("dd MMMM yyyy");
+                DetailTime.Content = $"Выполнено в: {task.CompletedDate.Value:HH:mm}";
+                DetailDate.Content = task.CompletedDate.Value.ToString("dd MMMM yyyy");
                 CompleteButton.Visibility = Visibility.Collapsed;
                 DeleteButton.Content = "Удалить из истории";
             }
             else
             {
                 // Для активных задач показываем время выполнения
-                DetailTime.Content = $"Время: {task.DateTime.ToString("HH:mm")}";
-                DetailDate.Content = task.DateTime.ToString("dd MMMM yyyy");
+                DetailTime.Content = $"Время: {timeDisplay}";
+                DetailDate.Content = task.Date.ToString("dd MMMM yyyy");
                 CompleteButton.Visibility = Visibility.Visible;
                 DeleteButton.Content = "Удалить";
             }
@@ -257,14 +331,16 @@ namespace rota
 
         private void MarkTaskAsCompleted(TaskItem task)
         {
-            task.IsCompleted = true;
-            task.CompletedTime = DateTime.Now;
+            // Помечаем задачу как выполненную в словаре данных
+            TaskDataManager.MarkTaskAsCompleted(task);
 
-            // Перемещаем из активных в выполненные
+            // Обновляем локальные списки
             activeTasks.Remove(task);
+            task.IsCompleted = true;
+            task.CompletedDate = DateTime.Now;
             completedTasks.Add(task);
 
-            // Обновляем списки
+            // Обновляем отображение
             if (isHistoryMode)
             {
                 ShowCompletedTasks();
@@ -301,15 +377,22 @@ namespace rota
         {
             if (selectedTask != null)
             {
-                if (isHistoryMode)
+                // Удаляем задачу из словаря данных
+                bool deleted = TaskDataManager.DeleteTask(selectedTask);
+
+                if (deleted)
                 {
-                    completedTasks.Remove(selectedTask);
-                    ShowCompletedTasks();
-                }
-                else
-                {
-                    activeTasks.Remove(selectedTask);
-                    ShowActiveTasks();
+                    // Обновляем локальные списки
+                    if (isHistoryMode)
+                    {
+                        completedTasks.Remove(selectedTask);
+                        ShowCompletedTasks();
+                    }
+                    else
+                    {
+                        activeTasks.Remove(selectedTask);
+                        ShowActiveTasks();
+                    }
                 }
 
                 ClearTaskDetails();
@@ -325,6 +408,52 @@ namespace rota
 
             // Закрываем текущее окно
             this.Close();
+        }
+
+        // Метод для кнопки статистики (можете добавить кнопку в XAML)
+        private void ShowStatisticsButton_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                var stats = TaskDataManager.GetStatistics();
+                string message = "📊 Статистика задач:\n\n";
+
+                foreach (var stat in stats)
+                {
+                    message += $"• {stat.Key}: {stat.Value}\n";
+                }
+
+                MessageBox.Show(message, "Статистика задач",
+                    MessageBoxButton.OK, MessageBoxImage.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Ошибка при получении статистики: {ex.Message}",
+                    "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        // Обработчик для очистки истории (можете добавить кнопку)
+        private void ClearHistoryButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (completedTasks.Count > 0)
+            {
+                var result = MessageBox.Show($"Вы уверены, что хотите удалить все выполненные задачи ({completedTasks.Count} шт.)?",
+                    "Очистка истории", MessageBoxButton.YesNo, MessageBoxImage.Warning);
+
+                if (result == MessageBoxResult.Yes)
+                {
+                    TaskDataManager.ClearCompletedTasks();
+                    ShowCompletedTasks();
+                    MessageBox.Show("История очищена", "Информация",
+                        MessageBoxButton.OK, MessageBoxImage.Information);
+                }
+            }
+            else
+            {
+                MessageBox.Show("Нет выполненных задач для очистки", "Информация",
+                    MessageBoxButton.OK, MessageBoxImage.Information);
+            }
         }
     }
 }

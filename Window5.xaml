@@ -71,14 +71,18 @@
     </Window.Resources>
 
     <Grid Background="White">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="177*"/>
+            <ColumnDefinition Width="623*"/>
+        </Grid.ColumnDefinitions>
         <!-- Профиль пользователя -->
-        <Label Content="Alex" HorizontalAlignment="Left" Margin="26,79,0,0" VerticalAlignment="Top" FontSize="18" FontWeight="Bold"/>
+        <Label Content="Alex" HorizontalAlignment="Left" Margin="30,83,0,0" VerticalAlignment="Top" FontSize="18" FontWeight="Bold"/>
 
         <!-- Кнопки переключения Задачи/История -->
         <!-- Кнопки переключения Задачи/История -->
         <Button x:Name="TasksButton" Content="Задачи" 
         HorizontalAlignment="Left" 
-        Margin="14,128,0,0" 
+        Margin="22,128,0,0" 
         VerticalAlignment="Top" 
         Style="{StaticResource ActiveTabButtonStyle}"
         Click="TasksButton_Click"
@@ -86,20 +90,20 @@
 
         <Button x:Name="HistoryButton" Content="История" 
         HorizontalAlignment="Left" 
-        Margin="14,193,0,0" 
+        Margin="21,170,0,0" 
         VerticalAlignment="Top" 
         Style="{StaticResource TabButtonStyle}"
         Click="HistoryButton_Click"
         Cursor="Hand"/>
 
         <!-- Категории -->
-        <Label Content="Дом" HorizontalAlignment="Left" Margin="159,56,0,0" VerticalAlignment="Top" Foreground="#FF37EF31" FontSize="18"/>
-        <Label Content="Работа" HorizontalAlignment="Left" Margin="220,56,0,0" VerticalAlignment="Top" Foreground="#FFE28410" FontSize="18"/>
-        <Label Content="Учеба" HorizontalAlignment="Left" Margin="290,56,0,0" VerticalAlignment="Top" Foreground="#FF1272DC" FontSize="18"/>
-        <Label Content="Отдых" HorizontalAlignment="Left" Margin="362,56,0,0" VerticalAlignment="Top" Foreground="#FF8119DC" FontSize="18"/>
+        <Label Content="Дом" HorizontalAlignment="Left" Margin="159,56,0,0" VerticalAlignment="Top" Foreground="#FF37EF31" FontSize="18" Grid.ColumnSpan="2"/>
+        <Label Content="Работа" HorizontalAlignment="Left" Margin="43,56,0,0" VerticalAlignment="Top" Foreground="#FFE28410" FontSize="18" Grid.Column="1"/>
+        <Label Content="Учеба" HorizontalAlignment="Left" Margin="113,56,0,0" VerticalAlignment="Top" Foreground="#FF1272DC" FontSize="18" Grid.Column="1"/>
+        <Label Content="Отдых" HorizontalAlignment="Left" Margin="185,56,0,0" VerticalAlignment="Top" Foreground="#FF8119DC" FontSize="18" Grid.Column="1"/>
 
         <!-- Аватар пользователя -->
-        <Border Width="40" Height="40" CornerRadius="20" Background="#FFE0E0E0" HorizontalAlignment="Left" Margin="10,3,0,0" VerticalAlignment="Top">
+        <Border Width="58" Height="49" CornerRadius="2000" Background="#FFE0E0E0" HorizontalAlignment="Left" Margin="22,24,0,0" VerticalAlignment="Top">
             <TextBlock Text="A" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="16" FontWeight="Bold"/>
         </Border>
 
@@ -124,7 +128,7 @@
         </Button>
 
         <!-- Правая панель (детали задачи) -->
-        <Border HorizontalAlignment="Left" Height="315" Margin="509,91,0,0" VerticalAlignment="Top" Width="249" BorderBrush="Black" BorderThickness="1" CornerRadius="10">
+        <Border HorizontalAlignment="Left" Height="315" Margin="332,91,0,0" VerticalAlignment="Top" Width="249" BorderBrush="Black" BorderThickness="1" CornerRadius="10" Grid.Column="1">
             <Grid Background="White">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
@@ -234,7 +238,7 @@
                 BorderBrush="#E0E0E0" 
                 BorderThickness="1"
                 CornerRadius="5"
-                Margin="159,128,351,106">
+                Margin="159,128,351,106" Grid.ColumnSpan="2">
 
             <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0">
                 <!-- Добавлен x:Name для динамического добавления задач -->
@@ -245,7 +249,7 @@
         </Border>
 
         <!-- Разделительная линия -->
-        <Rectangle HorizontalAlignment="Left" Height="315" Margin="500,91,0,0" VerticalAlignment="Top" Width="1" Fill="#E0E0E0"/>
+        <Rectangle HorizontalAlignment="Left" Height="315" Margin="323,91,0,0" VerticalAlignment="Top" Width="1" Fill="#E0E0E0" Grid.Column="1"/>
 
     </Grid>
 </Window>
