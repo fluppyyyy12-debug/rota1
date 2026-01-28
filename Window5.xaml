@@ -8,6 +8,32 @@
         Title="Task Manager" Height="450" Width="800">
 
     <Window.Resources>
+        <!-- Стиль для кнопок переключения -->
+        <Style x:Key="TabButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Foreground" Value="Black"/>
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="Transparent">
+                            <ContentPresenter HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Стиль для активной кнопки -->
+        <Style x:Key="ActiveTabButtonStyle" BasedOn="{StaticResource TabButtonStyle}" TargetType="Button">
+            <Setter Property="Foreground" Value="Red"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+        </Style>
+
         <!-- Стиль для элемента задачи -->
         <Style x:Key="TaskItemStyle" TargetType="Border">
             <Setter Property="Background" Value="White"/>
@@ -23,6 +49,8 @@
             <Setter Property="FontWeight" Value="Normal"/>
             <Setter Property="Foreground" Value="#333333"/>
             <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="0"/>
+            <Setter Property="Padding" Value="0"/>
         </Style>
 
         <!-- Стиль для времени -->
@@ -30,24 +58,50 @@
             <Setter Property="FontSize" Value="12"/>
             <Setter Property="Foreground" Value="#666666"/>
             <Setter Property="Margin" Value="25,2,0,0"/>
-            <Setter Property="FontFamily" Value="Segoe UI"/>
+        </Style>
+
+        <!-- Стиль для текста выполненной задачи -->
+        <Style x:Key="CompletedTaskTextStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Foreground" Value="#666666"/>
+            <Setter Property="TextDecorations" Value="Strikethrough"/>
+            <Setter Property="Margin" Value="0"/>
+            <Setter Property="Padding" Value="0"/>
         </Style>
     </Window.Resources>
 
-    <Grid>
+    <Grid Background="White">
         <!-- Профиль пользователя -->
-        <Label Content="Задачи" HorizontalAlignment="Left" Margin="14,128,0,0" VerticalAlignment="Top" FontSize="18"/>
-        <Label Content="История" HorizontalAlignment="Left" Margin="8,193,0,0" VerticalAlignment="Top" FontSize="18"/>
-        <Label x:Name="UserNameLabel" Content="Alex" HorizontalAlignment="Left" Margin="26,79,0,0" VerticalAlignment="Top" FontSize="18"/>
+        <Label Content="Alex" HorizontalAlignment="Left" Margin="26,79,0,0" VerticalAlignment="Top" FontSize="18" FontWeight="Bold"/>
+
+        <!-- Кнопки переключения Задачи/История -->
+        <!-- Кнопки переключения Задачи/История -->
+        <Button x:Name="TasksButton" Content="Задачи" 
+        HorizontalAlignment="Left" 
+        Margin="14,128,0,0" 
+        VerticalAlignment="Top" 
+        Style="{StaticResource ActiveTabButtonStyle}"
+        Click="TasksButton_Click"
+        Cursor="Hand"/>
+
+        <Button x:Name="HistoryButton" Content="История" 
+        HorizontalAlignment="Left" 
+        Margin="14,193,0,0" 
+        VerticalAlignment="Top" 
+        Style="{StaticResource TabButtonStyle}"
+        Click="HistoryButton_Click"
+        Cursor="Hand"/>
 
         <!-- Категории -->
-        <Label Content="Отдых" HorizontalAlignment="Left" Margin="362,56,0,0" VerticalAlignment="Top" Foreground="#FF8119DC" FontSize="18"/>
+        <Label Content="Дом" HorizontalAlignment="Left" Margin="159,56,0,0" VerticalAlignment="Top" Foreground="#FF37EF31" FontSize="18"/>
         <Label Content="Работа" HorizontalAlignment="Left" Margin="220,56,0,0" VerticalAlignment="Top" Foreground="#FFE28410" FontSize="18"/>
-        <Label Content="Дом" HorizontalAlignment="Left" Margin="159,56,0,0" VerticalAlignment="Top" Background="White" Foreground="#FF37EF31" FontSize="18"/>
         <Label Content="Учеба" HorizontalAlignment="Left" Margin="290,56,0,0" VerticalAlignment="Top" Foreground="#FF1272DC" FontSize="18"/>
+        <Label Content="Отдых" HorizontalAlignment="Left" Margin="362,56,0,0" VerticalAlignment="Top" Foreground="#FF8119DC" FontSize="18"/>
 
         <!-- Аватар пользователя -->
-        <Image Margin="10,3,720,360" Source="/Image4.png" Stretch="Fill"/>
+        <Border Width="40" Height="40" CornerRadius="20" Background="#FFE0E0E0" HorizontalAlignment="Left" Margin="10,3,0,0" VerticalAlignment="Top">
+            <TextBlock Text="A" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="16" FontWeight="Bold"/>
+        </Border>
 
         <!-- Кнопка добавления новой задачи -->
         <Button Content="+" HorizontalAlignment="Left" Height="62" Margin="24,344,0,0" VerticalAlignment="Top" Width="64" BorderBrush="#FFF75555" Background="#FFF35252" Foreground="White" FontSize="30" Click="Button_Click">
@@ -69,11 +123,8 @@
             </Button.Style>
         </Button>
 
-        <!-- Разделительная линия -->
-        <Rectangle HorizontalAlignment="Left" Height="0" Margin="509,90,0,0" Stroke="Black" VerticalAlignment="Top" Width="5"/>
-
         <!-- Правая панель (детали задачи) -->
-        <Border x:Name="RightPanelBorder" HorizontalAlignment="Left" Height="315" Margin="509,91,0,0" VerticalAlignment="Top" Width="249" BorderBrush="Black" BorderThickness="1">
+        <Border HorizontalAlignment="Left" Height="315" Margin="509,91,0,0" VerticalAlignment="Top" Width="249" BorderBrush="Black" BorderThickness="1" CornerRadius="10">
             <Grid Background="White">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
@@ -89,13 +140,15 @@
                        Margin="10,10,0,5" 
                        VerticalAlignment="Top" 
                        FontSize="16" 
-                       FontWeight="Bold"/>
+                       FontWeight="Bold"
+                       Foreground="#333333"/>
 
                 <!-- Время и дата -->
                 <StackPanel Grid.Row="1" Margin="10,0,10,10">
                     <Label x:Name="DetailTime" Content="18:00" 
                            FontSize="14" 
-                           FontWeight="Medium"/>
+                           FontWeight="Medium"
+                           Foreground="#333333"/>
                     <Label x:Name="DetailDate" Content="01 Января 2022" 
                            FontSize="12" 
                            Foreground="#666666"/>
@@ -111,20 +164,21 @@
                         <TextBlock x:Name="DetailDescription" 
                                    Text="Lorem ipsum dolor sit amet, consectetur adipiscing." 
                                    TextWrapping="Wrap" 
-                                   FontSize="12"/>
+                                   FontSize="12"
+                                   Foreground="#666666"/>
                     </ScrollViewer>
                 </Border>
 
                 <!-- Кнопки действий -->
-                <StackPanel Grid.Row="3" Orientation="Vertical">
+                <StackPanel Grid.Row="3" Orientation="Vertical" Margin="10,0,10,10">
                     <Button x:Name="CompleteButton" Content="Готово" 
                             HorizontalAlignment="Stretch" 
-                            Height="27" 
-                            Margin="10,5,10,1" 
+                            Height="35" 
                             Background="#FFEC7878" 
                             Foreground="White" 
                             BorderBrush="#FFEC7878" 
                             FontSize="16" 
+                            FontWeight="Bold"
                             Click="CompleteButton_Click">
                         <Button.Style>
                             <Style TargetType="{x:Type Button}">
@@ -134,7 +188,7 @@
                                             <Border Background="{TemplateBinding Background}"
                                                 BorderBrush="{TemplateBinding BorderBrush}"
                                                 BorderThickness="{TemplateBinding BorderThickness}"
-                                                CornerRadius="5,5,0,0">
+                                                CornerRadius="5">
                                                 <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                             </Border>
                                         </ControlTemplate>
@@ -146,12 +200,13 @@
 
                     <Button x:Name="DeleteButton" Content="Удалить" 
                             HorizontalAlignment="Stretch" 
-                            Margin="10,0,10,5" 
-                            Height="26" 
+                            Margin="0,10,0,0" 
+                            Height="35" 
                             Foreground="White" 
-                            Background="#FFEC7878" 
-                            BorderBrush="#FFEC7878" 
+                            Background="#FF808080" 
+                            BorderBrush="#FF808080" 
                             FontSize="16" 
+                            FontWeight="Bold"
                             Click="DeleteButton_Click">
                         <Button.Style>
                             <Style TargetType="{x:Type Button}">
@@ -161,7 +216,7 @@
                                             <Border Background="{TemplateBinding Background}"
                                                 BorderBrush="{TemplateBinding BorderBrush}"
                                                 BorderThickness="{TemplateBinding BorderThickness}"
-                                                CornerRadius="0,0,5,5">
+                                                CornerRadius="5">
                                                 <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                             </Border>
                                         </ControlTemplate>
@@ -181,13 +236,16 @@
                 CornerRadius="5"
                 Margin="159,128,351,106">
 
-            <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0">
                 <!-- Добавлен x:Name для динамического добавления задач -->
                 <StackPanel x:Name="TasksStackPanel">
                     <!-- Задачи будут добавляться динамически из кода -->
                 </StackPanel>
             </ScrollViewer>
         </Border>
+
+        <!-- Разделительная линия -->
+        <Rectangle HorizontalAlignment="Left" Height="315" Margin="500,91,0,0" VerticalAlignment="Top" Width="1" Fill="#E0E0E0"/>
 
     </Grid>
 </Window>

@@ -6,9 +6,6 @@ namespace rota
 {
     public partial class Window4 : Window
     {
-        // Событие для передачи созданной задачи
-        public static event Action<TaskItem> TaskCreated;
-
         public Window4()
         {
             InitializeComponent();
@@ -31,33 +28,68 @@ namespace rota
                 return;
             }
 
+            // Получаем выбранную категорию
+            string category = "";
+            if (CategoryComboBox.SelectedItem is ComboBoxItem categoryItem)
+            {
+                category = categoryItem.Content?.ToString() ?? "";
+            }
+
+            // Получаем выбранное время
+            string time = "";
+            if (TimeComboBox.SelectedItem is ComboBoxItem timeItem)
+            {
+                time = timeItem.Content?.ToString() ?? "";
+            }
+
+            // Парсим время
+            DateTime taskDateTime = DatePicker.SelectedDate ?? DateTime.Today;
+            if (!string.IsNullOrEmpty(time) && time.Contains(":"))
+            {
+                var timeParts = time.Split(':');
+                if (timeParts.Length == 2)
+                {
+                    if (int.TryParse(timeParts[0], out int hours) &&
+                        int.TryParse(timeParts[1], out int minutes))
+                    {
+                        taskDateTime = taskDateTime.Date.AddHours(hours).AddMinutes(minutes);
+                    }
+                }
+            }
+            else
+            {
+                // Если время не указано, используем текущее время
+                taskDateTime = taskDateTime.Date.AddHours(DateTime.Now.Hour).AddMinutes(DateTime.Now.Minute);
+            }
+
             // Создаем новую задачу
-            var newTask = new TaskItem
+            var newTask = new Window5.TaskItem
             {
                 Title = TitleTextBox.Text,
-                Category = (CategoryComboBox.SelectedItem as ComboBoxItem)?.Content.ToString(),
+                Category = category,
                 Description = DescriptionTextBox.Text,
-                Date = DatePicker.SelectedDate ?? DateTime.Today,
-                Time = (TimeComboBox.SelectedItem as ComboBoxItem)?.Content.ToString(),
+                DateTime = taskDateTime,
                 IsCompleted = false
             };
 
-            // Вызываем событие с новой задачей
-            TaskCreated?.Invoke(newTask);
+            // Создаем и показываем Window5
+            Window5 window5 = new Window5(newTask);
+            window5.Show();
 
-            // Закрываем окно
+            // Закрываем текущее окно
             this.Close();
-
-            MessageBox.Show("Задача создана успешно!", "Успех",
-                MessageBoxButton.OK, MessageBoxImage.Information);
         }
 
         private void CancelButton_Click(object sender, RoutedEventArgs e)
         {
+            // Просто открываем Window5 без создания задачи
+            Window5 window5 = new Window5();
+            window5.Show();
+
+            // Закрываем текущее окно
             this.Close();
         }
 
-        // Остальные методы можно оставить пустыми или удалить
         private void TextBox_TextChanged(object sender, TextChangedEventArgs e)
         {
             // Не используется

@@ -33,5 +33,13 @@ namespace rota
         {
             // Обработчик кнопки "Зарегистрироваться"
         }
+
+        private void Button_Click_1(object sender, RoutedEventArgs e)
+        {
+            // Если все проверки пройдены, переходим на Window3
+            Window1 mainWindow = new Window1();
+            mainWindow.Show();
+            this.Close();
+        }
     }
 }

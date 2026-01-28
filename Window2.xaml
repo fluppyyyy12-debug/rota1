@@ -32,7 +32,7 @@
                 </Style>
             </Button.Style>
         </Button>
-        <Button Content="Назад" HorizontalAlignment="Left" Margin="482,511,0,0" VerticalAlignment="Top" Foreground="White" Background="#FFEC7878" Width="267" Height="28" BorderBrush="#FFEC7878" FontSize="16">
+        <Button Content="Назад" HorizontalAlignment="Left" Margin="482,511,0,0" VerticalAlignment="Top" Foreground="White" Background="#FFEC7878" Width="267" Height="28" BorderBrush="#FFEC7878" FontSize="16" Click="Button_Click_1">
             <Button.Style>
                 <Style TargetType="{x:Type Button}">
                     <Setter Property="Template">

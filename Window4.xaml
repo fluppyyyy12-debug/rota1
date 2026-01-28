@@ -8,7 +8,7 @@
         Title="Создание задачи" Height="450" Width="800"
         WindowStartupLocation="CenterScreen">
 
-    <Grid Background="White" Margin="0,0,0,-61">
+    <Grid Background="White" Margin="0,0,-15,-41">
         <!-- Заголовок -->
         <Label Content="Создание задачи" 
                HorizontalAlignment="Center" 

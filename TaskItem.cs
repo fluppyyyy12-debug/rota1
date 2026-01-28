@@ -1,8 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace rota
 {
@@ -14,12 +10,14 @@ namespace rota
         public DateTime Date { get; set; }
         public string Time { get; set; }
         public bool IsCompleted { get; set; }
+        public DateTime? CompletedDate { get; set; } // Дата выполнения
 
         public TaskItem()
         {
             Date = DateTime.Today;
             Time = "9:00am";
             IsCompleted = false;
+            CompletedDate = null;
         }
     }
 }
