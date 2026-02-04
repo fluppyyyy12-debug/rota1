@@ -10,30 +10,27 @@ using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using System.Windows.Navigation;
 using System.Windows.Shapes;
 
-namespace rota
+namespace rota.View
 {
     /// <summary>
-    /// Логика взаимодействия для Window3.xaml
+    /// Логика взаимодействия для TaskListPage3.xaml
     /// </summary>
-    public partial class Window3 : Window
+    public partial class TaskListPage3 : Page
     {
-        public Window3()
+        public TaskListPage3()
         {
             InitializeComponent();
         }
 
         private void Button_Click(object sender, RoutedEventArgs e)
         {
-            // Создаем новое окно Window4
-            Window4 window4 = new Window4();
+            TaskListPage4 page4 = new TaskListPage4();
 
-            // Показываем новое окно
-            window4.Show();
-
-            // Закрываем текущее окно (опционально)
-            this.Close();
+            // Используем навигацию вместо Show()
+            NavigationService.Navigate(page4);
         }
     }
 }

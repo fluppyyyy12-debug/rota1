@@ -23,16 +23,17 @@ namespace rota
         public MainWindow()
         {
             InitializeComponent();
+
+            // Загружаем стартовую страницу сразу при запуске
+            MainFrame.Navigate(new View.TaskListPage1());
         }
 
         private void Button_Click(object sender, RoutedEventArgs e)
         {
-            // Создаем и показываем Window1
-            Window1 window1 = new Window1();
-            window1.Show();
+            // Теперь кнопка будет просто переходить на TaskListPage1
+            MainFrame.Navigate(new View.TaskListPage1());
 
-            // Закрываем текущее окно
-            this.Close();
+            // УДАЛИТЬ: window1.Show(); и this.Close();
         }
     }
 }

@@ -10,16 +10,17 @@ using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using System.Windows.Navigation;
 using System.Windows.Shapes;
 
-namespace rota
+namespace rota.View
 {
     /// <summary>
-    /// Логика взаимодействия для Window2.xaml
+    /// Логика взаимодействия для TaskListPage2.xaml
     /// </summary>
-    public partial class Window2 : Window
+    public partial class TaskListPage2 : Page
     {
-        public Window2()
+        public TaskListPage2()
         {
             InitializeComponent();
         }
@@ -36,10 +37,8 @@ namespace rota
 
         private void Button_Click_1(object sender, RoutedEventArgs e)
         {
-            // Если все проверки пройдены, переходим на Window3
-            Window1 mainWindow = new Window1();
-            mainWindow.Show();
-            this.Close();
+            TaskListPage1 mainPage = new TaskListPage1();
+            NavigationService.Navigate(mainPage);
         }
     }
 }

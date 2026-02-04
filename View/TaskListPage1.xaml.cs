@@ -1,12 +1,27 @@
-﻿using System.Text.RegularExpressions;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Text.RegularExpressions;
+using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows.Documents;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using System.Windows.Navigation;
+using System.Windows.Shapes;
 
-namespace rota
+namespace rota.View
 {
-    public partial class Window1 : Window
+    /// <summary>
+    /// Логика взаимодействия для TaskListPage1.xaml
+    /// </summary>
+    public partial class TaskListPage1 : Page
     {
-        public Window1()
+        public TaskListPage1()
         {
             InitializeComponent();
         }
@@ -52,17 +67,22 @@ namespace rota
             }
 
             // Если все проверки пройдены, переходим на Window3
-            Window3 mainWindow = new Window3();
-            mainWindow.Show();
-            this.Close();
+            TaskListPage3 page3 = new TaskListPage3();
+
+            // Используем навигацию вместо Show()
+            NavigationService.Navigate(page3);
         }
 
         // Добавьте этот метод для обработки кнопки "Регистрация"
         private void RegistrationButton_Click(object sender, RoutedEventArgs e)
         {
-            Window2 registrationWindow = new Window2();
-            registrationWindow.Show();
-            this.Close();
+            // Создаем экземпляр TaskListPage2 вместо Window2
+            TaskListPage2 registrationPage = new TaskListPage2();
+
+            // Используем навигацию вместо Show()
+            NavigationService.Navigate(registrationPage);
+
+            // Удаляем this.Close() - для Page он не нужен
         }
     }
 }

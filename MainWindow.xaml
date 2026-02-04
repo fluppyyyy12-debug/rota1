@@ -5,9 +5,13 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:rota"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
+        Title="Task Manager" 
+        Height="600" 
+        Width="900"
+        WindowStartupLocation="CenterScreen">
+    
     <Grid>
-        <Button Content="Запустить" HorizontalAlignment="Center" VerticalAlignment="Center" Height="434" Width="800" Click="Button_Click" FontSize="70" Background="#FFB9FBA1"/>
-
+        <!-- Фрейм для отображения страниц - ЗАНИМАЕТ ВСЁ ПРОСТРАНСТВО -->
+        <Frame x:Name="MainFrame" NavigationUIVisibility="Hidden"/>
     </Grid>
 </Window>

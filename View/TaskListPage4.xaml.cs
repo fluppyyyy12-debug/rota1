@@ -1,12 +1,26 @@
 ﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows.Documents;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using System.Windows.Navigation;
+using System.Windows.Shapes;
 
-namespace rota
+namespace rota.View
 {
-    public partial class Window4 : Window
+    /// <summary>
+    /// Логика взаимодействия для TaskListPage4.xaml
+    /// </summary>
+    public partial class TaskListPage4 : Page
     {
-        public Window4()
+        public TaskListPage4()
         {
             InitializeComponent();
 
@@ -65,12 +79,10 @@ namespace rota
                 MessageBox.Show($"Задача '{newTask.Title}' успешно создана!",
                     "Успех", MessageBoxButton.OK, MessageBoxImage.Information);
 
-                // Открываем Window5
-                Window5 window5 = new Window5();
-                window5.Show();
+                // Переходим на TaskListPage5 (бывшее Window5)
+                NavigationService.Navigate(new TaskListPage5());
 
-                // Закрываем текущее окно
-                this.Close();
+                // this.Close(); // УДАЛИТЬ эту строку - она не нужна для Page
             }
             catch (Exception ex)
             {
@@ -81,18 +93,17 @@ namespace rota
 
         private void CancelButton_Click(object sender, RoutedEventArgs e)
         {
-            // Просто открываем Window5 без создания задачи
+            // Просто переходим на TaskListPage5 без создания задачи
             try
             {
-                Window5 window5 = new Window5();
-                window5.Show();
+                // Переходим на TaskListPage5 (бывшее Window5)
+                NavigationService.Navigate(new TaskListPage5());
 
-                // Закрываем текущее окно
-                this.Close();
+                // this.Close(); // УДАЛИТЬ эту строку - она не нужна для Page
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Ошибка при открытии окна: {ex.Message}",
+                MessageBox.Show($"Ошибка при переходе на страницу: {ex.Message}",
                     "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
@@ -128,6 +139,20 @@ namespace rota
             {
                 MessageBox.Show($"Ошибка при получении статистики: {ex.Message}",
                     "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        // Дополнительный метод, если нужно вернуться назад
+        private void GoBackButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (NavigationService.CanGoBack)
+            {
+                NavigationService.GoBack();
+            }
+            else
+            {
+                // Если некуда возвращаться, переходим на главную страницу
+                NavigationService.Navigate(new TaskListPage1());
             }
         }
     }

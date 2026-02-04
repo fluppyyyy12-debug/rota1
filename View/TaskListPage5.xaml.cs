@@ -1,13 +1,24 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Media;
+using System.Windows.Data;
+using System.Windows.Documents;
 using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using System.Windows.Navigation;
+using System.Windows.Shapes;
 
-namespace rota
+namespace rota.View
 {
-    public partial class Window5 : Window
+    /// <summary>
+    /// Логика взаимодействия для TaskListPage5.xaml
+    /// </summary>
+    public partial class TaskListPage5 : Page
     {
         private List<TaskItem> activeTasks = new List<TaskItem>();
         private List<TaskItem> completedTasks = new List<TaskItem>();
@@ -15,12 +26,12 @@ namespace rota
         private bool isHistoryMode = false;
 
         // Конструктор по умолчанию
-        public Window5() : this(null)
+        public TaskListPage5() : this(null)
         {
         }
 
         // Конструктор с передачей новой задачи
-        public Window5(TaskItem newTask)
+        public TaskListPage5(TaskItem newTask)
         {
             InitializeComponent();
 
@@ -402,12 +413,8 @@ namespace rota
 
         private void Button_Click(object sender, RoutedEventArgs e)
         {
-            // Открываем Window4 для создания новой задачи
-            Window4 window4 = new Window4();
-            window4.Show();
-
-            // Закрываем текущее окно
-            this.Close();
+            TaskListPage4 page4 = new TaskListPage4();
+            NavigationService.Navigate(page4);
         }
 
         // Метод для кнопки статистики (можете добавить кнопку в XAML)
